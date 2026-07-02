@@ -1,0 +1,6 @@
+-- ==========================================================
+-- Project : Real Estate Market Intelligence Platform
+-- File    : 01_basic_queries.sql
+-- Author  : Faizan Shaikh
+-- Purpose : Basic SQL Queries
+-- ==========================================================

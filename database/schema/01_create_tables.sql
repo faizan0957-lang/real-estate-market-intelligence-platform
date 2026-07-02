@@ -45,11 +45,43 @@ CREATE TABLE dim_property (
 
     public_transport_accessibility VARCHAR(30) NOT NULL,
 
-    amenities TEXT,
-
     owner_type VARCHAR(30) NOT NULL,
 
     availability_status VARCHAR(30) NOT NULL
+
+);
+
+-- ==========================================================
+-- Dimension Table: Amenity
+-- ==========================================================
+
+CREATE TABLE dim_amenity (
+
+    amenity_id SERIAL PRIMARY KEY,
+
+    amenity_name VARCHAR(100) UNIQUE NOT NULL
+
+);
+
+-- ==========================================================
+-- Bridge Table: Property - Amenity
+-- ==========================================================
+
+CREATE TABLE bridge_property_amenity (
+
+    property_id INTEGER NOT NULL,
+
+    amenity_id INTEGER NOT NULL,
+
+    PRIMARY KEY (property_id, amenity_id),
+
+    CONSTRAINT fk_bridge_property
+        FOREIGN KEY (property_id)
+        REFERENCES fact_property(property_id),
+
+    CONSTRAINT fk_bridge_amenity
+        FOREIGN KEY (amenity_id)
+        REFERENCES dim_amenity(amenity_id)
 
 );
 
