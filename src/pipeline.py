@@ -20,7 +20,6 @@ def main():
     # Extract
     # -----------------------------
     df = extract_data("data/raw/india_housing_prices.csv")
-
     print(f"Dataset Loaded: {df.shape}")
 
     # -----------------------------
